@@ -5,7 +5,6 @@ from tempfile import TemporaryDirectory
 from collections import Counter
 import zlib
 
-import duckdb
 from indexer import stamp, inflate
 
 ROOT = Path(__file__).resolve().parent
@@ -16,6 +15,7 @@ VIEWS = dict(q.strip().split("\n",1) for q in
 
 @contextmanager
 def warehouse(snapshot=None):
+    import duckdb
     with TemporaryDirectory() as folder:
         file = Path(folder)/"report.duckdb"
         if snapshot:
