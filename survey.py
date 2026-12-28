@@ -3,6 +3,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from collections import Counter
+import sys
+from types import ModuleType
 import zlib
 
 from indexer import stamp, inflate
@@ -15,6 +17,9 @@ VIEWS = dict(q.strip().split("\n",1) for q in
 
 @contextmanager
 def warehouse(snapshot=None):
+    # The Functions worker can remove __main__ during dependency isolation.
+    # DuckDB imports it during initialisation. Preserve real entry modules.
+    sys.modules.setdefault("__main__", ModuleType("__main__"))
     import duckdb
     with TemporaryDirectory() as folder:
         file = Path(folder)/"report.duckdb"
