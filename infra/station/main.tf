@@ -13,8 +13,8 @@ resource "azurerm_storage_account" "field" {
   cross_tenant_replication_enabled = false
 }
 resource "azurerm_storage_table" "readings" {
-  name                 = "Readings"
-  storage_account_name = azurerm_storage_account.field.name
+  name               = "Readings"
+  storage_account_id = azurerm_storage_account.field.id
 }
 resource "azurerm_storage_container" "files" {
   for_each              = toset(["packages", "snapshots"])

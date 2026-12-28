@@ -61,12 +61,13 @@ terraform init
 terraform workspace new survey
 terraform fmt -recursive -check
 terraform validate
+terraform test
 terraform plan -out=review.tfplan
 terraform apply review.tfplan
 terraform output -raw url
 ```
 
-The commands assume a POSIX shell. Set the region to a permitted location. Select the existing survey workspace on subsequent runs. The station module provides private containers, a table, an identity and its data roles. The host uses its system identity for timer coordination. ship.py verifies the planned file set, handles empty host connection settings, requests a remote Linux build and checks health and reporting. The publisher creates the schema when it builds a snapshot.
+The two tests in schema.tftest.hcl plan against a mock Azure provider and do not create resources. The commands assume a POSIX shell. Set the region to a permitted location. Select the existing survey workspace on subsequent runs. The station module provides private containers, a table, an identity and its data roles. The host uses its system identity for timer coordination. ship.py verifies the planned file set, handles empty host connection settings, requests a remote Linux build and checks health and reporting. The publisher creates the schema when it builds a snapshot.
 
 For a controlled timer test set TF_VAR_schedule to `0 */2 * * * *` before planning. Remove the override and apply the reviewed update afterwards. The default runs at 00:00, 08:00 and 16:00 UTC. Verify the response from /health. Review `terraform plan -destroy` in the original private workspace. Use `terraform destroy` only when ready to remove the group and all data.
 
