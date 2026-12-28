@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+local.settings.json
+*.duckdb*
+.terraform/
+terraform.tfstate*
+*.tfplan
+*.tfvars*
+*.zip
+runs/
+.env*
+.python_packages/
