@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350">
+<defs>
+<pattern id="grain" width="13" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#224c45" opacity=".4"/><circle cx="10" cy="7" r=".8" fill="#224c45" opacity=".35"/></pattern>
+<pattern id="lines" width="7" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 5H7" stroke="#f7e8c8" opacity=".6"/></pattern>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#70867b" opacity=".22"/></pattern>
+<clipPath id="rock"><path d="M15 178 67 150 103 155 145 127 173 129 208 85 250 72 287 87 295 110 327 112 370 142 381 175 424 182 451 209 512 212 579 230 587 254 660 266 660 310H15Z"/></clipPath>
+</defs>
+<path fill="url(#grid)" d="M15 11H685V310H15z"/><circle cx="495" cy="105" r="74" fill="#e3a247"/>
+<path d="M344 188 440 115 459 130 501 99 550 140 630 78 685 114V290H312" fill="#bbc8af"/>
+<path d="M328 195 419 167 514 182 603 126 626 131 665 100 685 116V276H328" fill="#50877a"/>
+<path d="M641 176H494l-91 45 173 65 109 3V167" fill="#93b7af"/>
+<path d="M420 204H685V310H420" fill="#27685e"/>
+<g stroke="#c9dbcb"><path d="M548 215h81m-55 6h97m-50 7h30m-27 8h54m-94 5h41m-12 8h34"/></g>
+<g clip-path="url(#rock)">
+<path fill="#203c33" d="M0 0H685V340H0z"/>
+<path d="M0 222C161 245 192 112 335 198S523 209 694 232V352H0" fill="#d28352"/>
+<path d="M0 191Q89 144 176 136T374 137L522 181 0 12" fill="#426f51"/>
+<path d="M0 278C119 265 243 151 378 229S499 254 679 257V330H0" fill="#963f29"/>
+<path d="M0 257C134 269 194 139 369 220S568 228 690 246" fill="none" stroke="#f5d08a" stroke-width="9"/>
+<path d="M0 302Q212 182 342 251T694 279V335H0" fill="#f4c787"/>
+<path d="M0 276C119 265 243 155 378 229S499 254 679 257V330H0" fill="url(#grain)"/>
+<path d="M0 211C89 214 251 117 330 182S488 218 681 238L680 205 341 140 220 135 0 177Z" fill="url(#lines)"/>
+<path d="M30 329Q234 207 360 274T680 289V335H0" fill="#23453b"/>
+<path fill="none" stroke="#383d2d" stroke-width="3" d="M142 113l3 49-22 15 8 47-29 37 16 52M278 41l-13 75 15 49-18 34 9 65-22 55M405 130l-19 79 19 22-12 31 38 55"/>
+</g>
+<g stroke="#203c33" stroke-width="1.5" fill="none"><path d="M15 310H685M0 310h16M8 303v14M675 310h20m-10-10v19M120 40h116v57" stroke-dasharray="4 4"/><circle cx="236" cy="102" r="7" fill="#fbf7e9"/><circle cx="236" cy="102" r="2" fill="#203c33"/><path d="M48 328h96m-96-5v10m48-10v10m48-10v10"/></g>
+<g font-family="monospace" fill="#203c33" font-size="13" letter-spacing="1"><text x="48" y="33">SITE 01</text><text x="157" y="333">SECTION A</text><text x="576" y="333">STRATA / 01</text></g></svg>

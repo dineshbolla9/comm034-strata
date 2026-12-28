@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strata · {{ "Survey" if survey else "Field notes" }}</title>
+<link rel="icon" href="/static/mark.svg">
+<link rel="stylesheet" href="/static/field.css">
+<script src="/static/field.js" defer></script>
+</head>
+<body>
+<header><div class="line wrap"><a class="wordmark" href="/"><img src="/static/mark.svg" width="37" height="37" alt="">Strata</a>
+<nav><a href="/" {% if not survey %}aria-current="page"{% endif %}>Compare</a><a href="/survey" {% if survey %}aria-current="page"{% endif %}>Survey</a></nav></div></header>
+<main class="wrap">
+{% if not survey %}
+<section id="setup">
+<div class="banner"><div class="intro">
+<div class="kicker">Field notebook &nbsp; / &nbsp; 01</div>
+<h1>Read between<br>the layers.</h1>
+<p>Compare field notes from different outcrops. Trace shared words, repeated openings and the rhythm of each observation.</p>
+</div><img src="/static/outcrop.svg" alt="Illustrated cliff above the water with layered strata, a survey point and a section line."></div>
+<form id="form">
+<div class="part"><label for="notes" class="kicker">01 &nbsp; Field notes</label>
+<div class="tools"><label class="upload">Add text files<input id="notes" type="file" accept=".txt,text/plain" multiple></label>
+<button id="sample" type="button">Load sample notes</button></div>
+<div id="names" aria-live="polite">Up to 5 UTF-8 text files, 128 KiB each.</div></div>
+<div class="part"><fieldset><legend class="kicker">02 &nbsp; Choose readings</legend>
+<div class="checks">{% for code,title in [('terms','Vocabulary'),('starts','Openings'),('lengths','Lengths')] %}<label><input type="checkbox" name="view" value="{{ code }}" checked> {{ title }}</label>{% endfor %}</div>
+</fieldset><button id="read" class="primary">Compare notes <span>↗</span></button></div>
+</form></section>
+<section id="results" hidden>
+<div class="title"><div><div class="kicker">Field notebook &nbsp; / &nbsp; 02</div><h1>Across the sites</h1></div><button id="back">Edit selection</button></div>
+<div id="facts"></div><div id="matrix"></div><div id="tabs" class="tools"></div>
+<div id="detail"></div></section>
+{% else %}
+<section id="summary">
+<div class="title"><div><div class="kicker">Survey &nbsp; / &nbsp; DuckDB</div><h1>Survey register</h1></div>
+<div class="tools"><button id="reload">Reload</button><button class="primary" id="publish">Refresh survey</button></div></div>
+<p>One record per distinct note. Reload reads the published version. Refresh includes new observations.</p>
+<div id="totals" aria-live="polite"></div><div id="boards"></div>
+</section>
+{% endif %}
+<p role="status" id="notice"></p>
+</main>
+<footer class="wrap">Public field notebook. Use fictional text and filenames only. Words and counts can appear in the shared survey.</footer>
+</body></html>
