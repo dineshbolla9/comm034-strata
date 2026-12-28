@@ -90,7 +90,8 @@ function display(data){
       if(r.lengths)panel.append(showLengths(r.lengths));
     };
   });
-  tabs.firstChild.click();
+  const valid=data.items.findIndex(x=>!x.error);
+  tabs.children[Math.max(valid,0)].click();
   window.scrollTo(0,0);
 }
 async function survey(){
